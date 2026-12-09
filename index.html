@@ -5,13 +5,23 @@
 <title>Inovale Virtual · novo endereço</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://millerinds.github.io/Inovale-Virtual/">
-<meta http-equiv="refresh" content="0; url=https://millerinds.github.io/Inovale-Virtual/">
+<link rel="canonical" href="https://virtual.poloinovale.com.br/">
+<noscript><meta http-equiv="refresh" content="0; url=https://virtual.poloinovale.com.br/"></noscript>
 <script>
-  /* O Orvalho agora é o Inovale Virtual: leva qualquer endereço /Orvalho/... para /Inovale-Virtual/..., com busca e âncora. */
+  /* O Orvalho (millerinds.github.io/Orvalho/) agora é https://virtual.poloinovale.com.br/. Leva qualquer endereço /Orvalho/... para o domínio, com
+     caminho, busca e âncora. O localStorage é separado por origem: se o endereço não tiver âncora própria, as chaves
+     conhecidas do jogo (e só elas) vão junto no fragmento #migrar=..., que o navegador nunca envia a servidor; no domínio,
+     src/migracao.js grava sem sobrescrever nada e limpa o fragmento. */
   (function(){
-    var resto = location.pathname.replace(/^\/Orvalho\/?/i, '');
-    location.replace('https://millerinds.github.io/Inovale-Virtual/' + resto + location.search + location.hash);
+    var NOVO = 'https://virtual.poloinovale.com.br/', CHAVES = ['orvalho-perfil', 'orvalho-acessorios', 'orvalho-audio', 'orvalho-qualidade',
+      'orvalho-jogo', 'orvalho-vr', 'orvalho-personagem'];
+    var resto = location.pathname.replace(/^\/Orvalho\/?/i, ''), hash = location.hash;
+    if (!hash && /(^|\/|\.html)$/i.test(resto)) try {
+      var dados = {}, n = 0;
+      CHAVES.forEach(function(k){ var v = localStorage.getItem(k); if (v !== null && v.length <= 4000) { dados[k] = v; n++; } });
+      if (n) hash = '#migrar=' + btoa(unescape(encodeURIComponent(JSON.stringify(dados)))).replace(/\+/g, '-').replace(/\//g, '_');
+    } catch (e) {}
+    location.replace(NOVO + resto + location.search + hash);
   })();
 </script>
 <style>
@@ -19,13 +29,15 @@
        background:linear-gradient(#0b62bd,#2a93e4 40%,#7cc8f5 75%,#eefaff)}
   main{background:#fff;border:3px solid #0b3a6e;border-radius:24px;box-shadow:6px 6px 0 #0b3a6e;padding:28px 32px;max-width:28rem;text-align:center}
   h1{margin:0 0 8px;font-size:1.5rem} a{color:#0a5fb4;font-weight:700}
+  .nada .mudou{display:none} .achou{display:none} .nada .achou{display:block}
 </style>
 </head>
 <body>
 <main>
   <h1>Inovale Virtual</h1>
-  <p>O Orvalho agora se chama Inovale Virtual e mudou de endereço.</p>
-  <p><a href="https://millerinds.github.io/Inovale-Virtual/">Abrir o Inovale Virtual</a></p>
+  <p class="mudou">O Inovale Virtual mudou para o endereço definitivo do Polo Inovale.</p>
+  <p class="achou">Página não encontrada.</p>
+  <p><a href="https://virtual.poloinovale.com.br/">virtual.poloinovale.com.br</a></p>
 </main>
 </body>
 </html>
